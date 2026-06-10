@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>波浪理論 6小時速成 — 台股實戰版</title>
+<style>
+  :root {
+    --navy: #0B1F3A;
+    --navy-mid: #162D52;
+    --navy-light: #1E3A6A;
+    --gold: #C8922A;
+    --gold-light: #E8B84B;
+    --gold-pale: #FDF3DC;
+    --red-up: #D94040;
+    --green-dn: #1A7A4C;
+    --surface: #F7F6F2;
+    --card-bg: #FFFFFF;
+    --text-main: #1A1A1A;
+    --text-muted: #5A5A5A;
+    --text-hint: #8A8A8A;
+    --border: rgba(0,0,0,0.09);
+    --shadow: 0 2px 16px rgba(11,31,58,0.08);
+    --radius: 14px;
+    --radius-sm: 8px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, 'PingFang TC', 'Noto Sans TC', sans-serif;
+    background: var(--surface);
+    color: var(--text-main);
+    line-height: 1.6;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--navy);
+    color: #fff;
+    padding: 56px 24px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      135deg,
+      rgba(200,146,42,0.04) 0px,
+      rgba(200,146,42,0.04) 1px,
+      transparent 1px,
+      transparent 32px
+    );
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(200,146,42,0.18);
+    border: 1px solid rgba(200,146,42,0.4);
+    color: var(--gold-light);
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 18px;
+    position: relative;
+  }
+  .hero h1 {
+    font-size: clamp(26px, 5vw, 40px);
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 10px;
+    position: relative;
+  }
+  .hero h1 span { color: var(--gold-light); }
+  .hero-sub {
+    font-size: 15px;
+    color: rgba(255,255,255,0.6);
+    max-width: 480px;
+    margin: 0 auto 28px;
+    position: relative;
+  }
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    position: relative;
+  }
+  .hero-stat { text-align: center; }
+  .hero-stat .num { font-size: 28px; font-weight: 700; color: var(--gold-light); }
+  .hero-stat .lbl { font-size: 11px; color: rgba(255,255,255,0.5); margin-top: 2px; }
+
+  /* PROGRESS BAR */
+  .progress-wrap {
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .progress-label { font-size: 12px; color: var(--text-muted); white-space: nowrap; }
+  .progress-bar-outer {
+    flex: 1;
+    height: 6px;
+    background: #E8E4DC;
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .progress-bar-inner {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold) 0%, var(--gold-light) 100%);
+    border-radius: 3px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+  .progress-pct { font-size: 12px; font-weight: 600; color: var(--gold); min-width: 30px; }
+
+  /* MAIN */
+  main { max-width: 860px; margin: 0 auto; padding: 32px 16px 80px; }
+
+  /* CHAPTER HEADER */
+  .chapter-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 36px 0 16px;
+  }
+  .chapter-num {
+    background: var(--navy);
+    color: var(--gold-light);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+  .chapter-title {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .chapter-time {
+    margin-left: auto;
+    font-size: 12px;
+    color: var(--text-hint);
+    white-space: nowrap;
+  }
+
+  /* CARD GRID */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 14px;
+    margin-bottom: 8px;
+  }
+
+  /* CARD */
+  .card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    padding: 20px;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+    position: relative;
+    overflow: hidden;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--card-accent, var(--gold));
+    border-radius: var(--radius) var(--radius) 0 0;
+  }
+  .card:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-color: rgba(200,146,42,0.25); }
+  .card.done { background: #F6FAF2; border-color: rgba(26,122,76,0.2); }
+  .card.done::before { background: var(--green-dn); }
+  .card.done .card-check { opacity: 1; }
+  .card-check {
+    position: absolute;
+    top: 14px; right: 14px;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--green-dn);
+    color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .card-icon {
+    font-size: 22px;
+    margin-bottom: 10px;
+    line-height: 1;
+  }
+  .card-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 6px;
+    line-height: 1.35;
+  }
+  .card-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.55;
+    margin-bottom: 12px;
+  }
+  .card-time {
+    font-size: 11px;
+    color: var(--text-hint);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .card-time::before { content: '⏱'; font-size: 11px; }
+
+  /* EXPANDED CONTENT */
+  .card-expanded {
+    display: none;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed rgba(0,0,0,0.1);
+  }
+  .card.open .card-expanded { display: block; }
+  .card.open { box-shadow: 0 4px 24px rgba(11,31,58,0.12); }
+
+  .point-list { list-style: none; }
+  .point-list li {
+    font-size: 13px;
+    color: var(--text-main);
+    padding: 5px 0 5px 20px;
+    position: relative;
+    line-height: 1.5;
+  }
+  .point-list li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 11px;
+    top: 6px;
+  }
+  .point-list li strong { color: var(--navy); font-weight: 600; }
+
+  /* WAVE DIAGRAM */
+  .wave-diagram {
+    background: var(--navy);
+    border-radius: var(--radius-sm);
+    padding: 16px 12px 10px;
+    margin: 12px 0 8px;
+    overflow: hidden;
+  }
+  .wave-diagram svg { display: block; width: 100%; }
+
+  /* TAIWAN EXAMPLE BOX */
+  .tw-example {
+    background: linear-gradient(135deg, #EEF5FF 0%, #F0FAEE 100%);
+    border: 1px solid rgba(21,95,168,0.15);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    margin: 10px 0;
+    font-size: 13px;
+  }
+  .tw-example .tw-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #185FA5;
+    letter-spacing: 0.8px;
+    margin-bottom: 5px;
+  }
+  .tw-example p { color: var(--text-main); line-height: 1.55; }
+
+  /* RULE CARD */
+  .rule-box {
+    background: var(--gold-pale);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 13px;
+    color: #5A3A00;
+    line-height: 1.55;
+  }
+  .rule-box strong { color: var(--navy); }
+
+  /* WARNING */
+  .warn-box {
+    background: #FFF4F4;
+    border-left: 3px solid var(--red-up);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 13px;
+    color: #5A1A1A;
+    line-height: 1.55;
+  }
+
+  /* SUMMARY CARD - full width */
+  .summary-card {
+    background: var(--navy);
+    color: #fff;
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-top: 14px;
+  }
+  .summary-card h3 { font-size: 15px; color: var(--gold-light); margin-bottom: 14px; }
+  .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+  .summary-item { background: rgba(255,255,255,0.06); border-radius: var(--radius-sm); padding: 12px; }
+  .summary-item .s-num { font-size: 24px; font-weight: 700; color: var(--gold-light); }
+  .summary-item .s-lbl { font-size: 12px; color: rgba(255,255,255,0.55); margin-top: 2px; }
+
+  /* DONE BUTTON */
+  .btn-done {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 12px;
+    padding: 7px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    background: var(--green-dn);
+    color: #fff;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: opacity 0.15s;
+  }
+  .btn-done:hover { opacity: 0.85; }
+  .card.done .btn-done { background: #888; }
+
+  /* BOTTOM CTA */
+  .cta-row {
+    display: flex;
+    gap: 12px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+  }
+  .cta-btn {
+    flex: 1;
+    min-width: 200px;
+    background: var(--navy);
+    color: var(--gold-light);
+    border: 1px solid rgba(200,146,42,0.3);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    text-align: center;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background 0.15s;
+  }
+  .cta-btn:hover { background: var(--navy-light); }
+  .cta-btn small { display: block; font-size: 12px; color: rgba(255,255,255,0.45); font-weight: 400; margin-top: 3px; }
+
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 12px 0;
+  }
+
+  @media(max-width: 500px) {
+    .card-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-badge">ELLIOTT WAVE × 台股實戰</div>
+  <h1>波浪理論 <span>6小時</span> 速成</h1>
+  <p class="hero-sub">從零開始，學會在台股週線圖上辨識多空浪型，掌握買賣時機</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="num">6</div><div class="lbl">小時課程</div></div>
+    <div class="hero-stat"><div class="num">5</div><div class="lbl">章節</div></div>
+    <div class="hero-stat"><div class="num">20</div><div class="lbl">學習卡片</div></div>
+  </div>
+</div>
+
+<div class="progress-wrap">
+  <span class="progress-label">學習進度</span>
+  <div class="progress-bar-outer"><div class="progress-bar-inner" id="progressBar"></div></div>
+  <span class="progress-pct" id="progressPct">0%</span>
+</div>
+
+<main>
+
+<!-- ========== CHAPTER 1 ========== -->
+<div class="chapter-header">
+  <span class="chapter-num">CH 01</span>
+  <span class="chapter-title">波浪理論的核心世界觀</span>
+  <span class="chapter-time">⏱ 60 分鐘</span>
+</div>
+<div class="card-grid">
+
+  <div class="card" style="--card-accent:#C8922A" onclick="toggleCard(this)">
+    <div class="card-check">✓</div>
+    <div class="card-icon">🌊</div>
+    <div class="card-title">什麼是艾略特波浪理論？</div>
+    <div class="card-desc">一個描述市場群眾心理循環規律的框架，不是「預言」，是「讀心術」。</div>
+    <div class="card-time">15 分鐘</div>
+    <div class="card-expanded">
+      <ul class="point-list">
+        <li><strong>起源：</strong>1930年代 Ralph Elliott 發現股市呈現可重複的波動模式，根源是群眾的恐懼與貪婪交替循環</li>
+        <li><strong>核心假設：</strong>市場不是隨機的——情緒有韻律，韻律產生波浪</li>
+        <li><strong>不是占星術：</strong>波浪理論提供「最可能路徑」，需搭配其他工具確認</li>
+        <li><strong>使用場景：</strong>週線、日線效果最佳；台股特別適合（散戶情緒濃厚）</li>
+      </ul>
+      <div class="tw-example">
+        <div class="tw-label">🇹🇼 台股案例</div>
+        <p>2020年3月台股暴跌至8523點後，完整走完5波上漲至2022年高點18619點。整段漲勢事後對應教科書級5波結構。</p>
+      </div>
+      <button class="btn-done" onclick="markDone(this, event)">✓ 已完成</button>
+    </div>
+  </div>
+
+  <div class="card" style="--card-accent:#C8922A" onclick="toggleCard(this)">
+    <div class="card-check">✓</div>
+    <div class="card-icon">🔢</div>
+    <div class="card-title">5浪推進 + 3浪修正：基本結構</div>
+    <div class="card-desc">所有複雜浪型都是這8個浪的組合，先背熟這個，其他都是延伸。</div>
+    <div class="card-time">20 分鐘</div>
+    <div class="card-expanded">
+      <div class="wave-diagram">
+        <svg viewBox="0 0 320 130" xmlns="http://www.w3.org/2000/svg">
+          <!-- 5波推進 -->
+          <polyline points="20,110 60,50 80,70 120,20 140,45 180,10" fill="none" stroke="#E8B84B" stroke-width="2.5" stroke-linejoin="round"/>
+          <!-- 3波修正 -->
+          <polyline points="180,10 210,40 230,25 260,55" fill="none" stroke="#D94040" stroke-width="2" stroke-dasharray="4,2" stroke-linejoin="round"/>
+          <!-- Labels 推進波 -->
+          <text x="15" y="125" fill="rgba(255,255,255,0.5)" font-size="9" font-family="sans-serif">起點</text>
+          <text x="57" y="44" fill="#E8B84B" font-size="11" font-weight="bold" font-family="sans-serif">①</text>
+          <text x="77" y="84" fill="#E8B84B" font-size="11" font-weight="bold" font-family="sans-serif">②</text>
+          <text x="117" y="15" fill="#E8B84B" font-size="11" font-weight="bold" font-family="sans-serif">③</text>
+          <text x="137" y="59" fill="#E8B84B" font-size="11" font-weight="bold" font-family="sans-serif">④</text>
+          <text x="177" y="8" fill="#E8B84B" font-size="11" font-weight="bold" font-family="sans-serif">⑤</text>
+          <!-- Labels 修正波 -->
+          <text x="207" y="35" fill="#F08080" font-size="11" font-weight="bold" font-family="sans-serif">A</text>
+          <text x="227" y="20" fill="#F08080" font-size="11" font-weight="bold" font-family="sans-serif">B</text>
+          <text x="257" y="50" fill="#F08080" font-size="11" font-weight="bold" font-family="sans-serif">C</text>
+          <!-- 分隔線 -->
+          <line x1="185" y1="5" x2="185" y2="120" stroke="rgba(255,255,255,0.15)" stroke-width="1" stroke-dasharray="3,3"/>
+          <text x="90" y="125" fill="#E8B84B" font-size="9" font-family="sans-serif">↑ 推進段（做多）</text>
+          <text x="198" y="125" fill="#F08080" font-size="9" font-family="sans-serif">↑ 修正段</text>
+        </svg>
+      </div>
+      <ul class="point-list">
+        <li><strong>奇數浪（1、3、5）：</strong>推進方向，趨勢波——買進時機</li>
+        <li><strong>偶數浪（2、4）：</strong>反向修正，回測浪——等待時機</li>
+        <li><strong>A-B-C修正：</strong>A和C是修正方向，B是假反彈</li>
+        <li><strong>最強的浪：</strong>第3浪通常最長、最強，量能最大</li>
+      </ul>
+      <button class="btn-done" onclick="markDone(this, event)">✓ 已完成</button>
+    </div>
+  </div>
+
+  <div class="card" style="--card-accent:#C8922A" onclick="toggleCard(this)">
+    <div class="card-check">✓</div>
+    <div class="card-icon">🔭</div>
+    <div class="card-title">分形與層級：浪中有浪</div>
+    <div class="card-desc">波浪理論最燒腦的概念：每一個浪都是由更小的浪組成的。</div>
+    <div class="card-time">25 分鐘</div>
+    <div class="card-expanded">
+      <ul class="point-list">
+        <li><strong>分形概念：</strong>月線的第1浪，在週線看是一個完整5浪推進</li>
+        <li><strong>層級命名：</strong>超大循環 → 大循環 → 循環 → 主要 → 中型 → 小型 → 細小</li>
+        <li><strong>實戰做法：</strong>先看週線確認大方向，再用日線找進場點</li>
+        <li><strong>台股應用：</strong>台股週線常用來看多頭結構是否仍在，日線找買點</li>
+      </ul>
+      <div class="rule-box">
+        <strong>黃金原則：</strong>永遠先確認大層級的浪在哪裡，再去操作小層級。方向搞錯，技術再好也沒用。
+      </div>
+      <button class="btn-done" onclick="markDone(this, event)">✓ 已完成</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- ========== CHAPTER 2 ========== -->
+<div class="chapter-header">
+  <span class="chapter-num">CH 02</span>
+  <span class="chapter-title">三大不可違背的鐵律</span>
+  <span class="chapter-time">⏱ 60 分鐘</span>
+</div>
+<div class="card-grid">
+
+  <div class="card" style="--card-accent:#D94040" onclick="toggleCard(this)">
+    <div class="card-check">✓</div>
+    <div class="card-icon">📏</div>
+    <div class="card-title">鐵律一：第2浪不破第1浪起點</div>
+    <div class="card-desc">這是用來「否定浪型計數」的最重要規則，一旦違反，整個計數作廢。</div>
+    <div class="card-time">20 分鐘</div>
+    <div class="card-expanded">
+      <div class="rule-box">
+        <strong>規則：</strong>在5波推進浪中，第2浪的修正，絕對不可以跌破第1浪的起點（最低點）。
+      </div>
+      <ul class="point-list">
+        <li>如果跌破了：這根本不是第2浪，你的浪型計數錯誤</li>
+        <li>常見誤判：把C浪當作2浪，因為C浪可以跌很深</li>
+        <li><strong>台股操作意義：</strong>若你認為底部已出現第1浪，跌回去破底 = 多頭假設失效，立刻離場</li>
+      </ul>
+      <div class="tw-example">
+        <div class="tw-label">🇹🇼 台股案例</div>
+        <p>2022年10月台股跌到12629低點後，反彈為疑似第1浪，若再跌破12629，代表多頭結構仍未確立。</p>
+      </div>
+      <button class="btn-done" onclick="markDone(this, event)">✓ 已完成</button>
+    </div>
+  </div>
+
+  <div class="card" style="--card-accent:#D94040" onclick="toggleCard(this)">
+    <div class="card-check">✓</div>
+    <div class="card-icon">📐</div>
+    <div class="card-title">鐵律二：第3浪不可以是最短的</div>
+    <div class="card-desc">在1、3、5浪之中，第3浪不可以比其他兩者都短。實際上第3浪往往最長最猛。</div>
+    <div class="card-time">20 分鐘</div>
+    <div class="card-expanded">
+      <div class="rule-box">
+        <strong>規則：</strong>浪1、浪3、浪5之中，第3浪的幅度不能是三者之中最短的。
+      </div>
+      <ul class="point-list">
+        <li>第3浪是主升段：通常漲幅最大，成交量放最大，突破重要阻力</li>
+        <li>延伸浪多發生在第3浪（浪中有浪，走得特別長）</li>
+        <li><strong>篩選信號：</strong>量能突然放大、均線多頭排列、突破前高 → 可能進入第3浪</li>
+        <li>若你數到的「第3浪」比第1浪短很多，重新計數</li>
+      </ul>
+      <div class="tw-example">
+        <div class="tw-label">🇹🇼 台股案例</div>
+        <p>台積電(2330)歷次大漲，主升段往往從法人大買開始，對應波浪的第3浪，日成交量常是第1浪的2–3倍。</p>
+      </div>
+      <button class="btn-done" onclick="markDone(this, event)">✓ 已完成</button>
+    </div>
+  </div>
+
+  <div class="card" style="--card-accent:#D94040" onclick="toggleCard(this)">
+    <div class="card-check">✓</div>
+    <div class="card-icon">🚫</div>
+    <div class="card-title">鐵律三：第4浪不進入第1浪區間</div>
+    <div class="card-desc">第4浪的低點，不可以重疊第1浪的高點（期貨市場有例外，股票市場嚴格遵守）。</div>
+    <div class="card-time">20 分鐘</div>
+    <div class="card-expanded">
+      <div class="rule-box">
+        <strong>規則：</strong>第4浪的最低點，不可以進入第1浪的最高點以下的區域（現貨股票市場）。
+      </div>
+      <ul class="point-list">
+        <li>如果進入：整個5浪計數有問題，可能要重新從更高層級思考</li>
+        <li>第4浪修正型態多元：鋸齒形、平台形、三角形都常見</li>
+        <li><strong>台股特徵：</strong>第4浪常出現上升三角或旗型整理，突破後進入第5浪</li>
+        <li>第4浪整理完畢進場，是波浪理論裡勝率最穩的交易策略之一</li>
+      </ul>
+      <div class="warn-box">
+        ⚠️ 第4浪最難判斷！修正型態複雜，有時是ABC三波，有時是ABCDE五波三角，別急著猜底。
+      </div>
+      <button class="btn-done" onclick="markDone(this, event)">✓ 已完成</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- ========== CHAPTER 3 ========== -->
+<div class="chapter-header">
+  <span class="chapter-num">CH 03</span>
+  <span class="chapter-title">常見浪型圖鑑</span>
+  <span class="chapter-time">⏱ 90 分鐘</span>
+</div>
+<div class="card-grid">
+
+  <div class="card" style="--card-accent:#1A7A4C" onclick="toggleCard(this)">
+    <div class="card-check">✓</div>
+    <div class="card-icon">📈</div>
+    <div class="card-title">推進浪：衝動浪 vs. 對角線浪</div>
+    <div class="card-desc">順著主趨勢走的5浪推進，有兩種型態，認識它們才不會錯判。</div>
+    <div class="card-time">25 分鐘</div>
+    <div class="card-expanded">
+      <ul class="point-list">
+        <li><strong>衝動浪（Impulse）：</strong>最標準的5波，每個子浪方向清晰，三大鐵律嚴格符合</li>
+        <li><strong>延伸衝動浪：</strong>其中一個推進浪（通常第3浪）特別長，內部還可數到9浪</li>
+        <li><strong>起始對角線（Leading Diagonal）：</strong>出現在第1浪或A浪，5波但形狀是三角收斂，很像楔形</li>
+        <li><strong>結束對角線（Ending Diagonal）：</strong>出現在第5浪或C浪末端，楔形，代表趨勢即將反轉</li>
+      </ul>
+      <div class="rule-box">
+        <strong>辨識重點：</strong>如果你看到一個楔形，成交量遞減，加速到頂/底 → 高機率是結束對角線，即將反轉！
+      </div>
+      <button class="btn-done" onclick="markDone(this, event)">✓ 已完成</button>
+    </div>
+  </div>
+
+  <div class="card" style="--card-accent:#1A7A4C" onclick="toggleCard(this)">
+    <div class="card-check">✓</div>
+    <div class="card-icon">〰️</div>
+    <div class="card-title">修正浪：鋸齒形 (5-3-5)</div>
+    <div class="card-desc">最常見的修正型態，A-B-C三波，A浪和C浪各有5小波，B浪3波反彈。</div>
+    <div class="card-time">20 分鐘</div>
+    <div class="card-expanded">
+      <ul class="point-list">
+        <li><strong>結構：</strong>A浪（5波下跌） → B浪（3波反彈，通常回不到A浪起點的61.8%以上） → C浪（5波下跌，常等幅或超過A浪）</li>
+        <li><strong>辨識方法：</strong>B浪反彈力道弱、量縮；C浪加速下跌、量增</li>
+        <li><strong>最大陷阱：</strong>B浪反彈時很像新一波多頭，散戶常在此追買</li>
+        <li>雙重鋸齒（W-X-Y）：兩個ABC連在一起，中間一個X浪連接</li>
+      </ul>
+      <div class="tw-example">
+        <div class="tw-label">🇹🇼 台股案例</div>
+        <p>台股2021年第4季的修正，就是典型鋸齒形ABC。B浪反彈回測引來散戶追買，C浪才真正殺下去。</p>
+      </div>
+      <button class="btn-done" onclick="markDone(this, event)">✓ 已完成</button>
+    </div>
+  </div>
+
+  <div class="card" style="--card-accent:#1A7A4C" onclick="toggleCard(this)">
+    <div class="card-check">✓</div>
+    <div class="card-icon">▬</div>
+    <div class="card-title">修正浪：平台形 (3-3-5)</div>
+    <div class="card-desc">B浪幾乎回到A浪起點，整體型態橫向整理，容易讓人以為趨勢已恢復。</div>
+    <div class="card-time">20 分鐘</div>
+    <div class="card-expanded">
+      <ul class="point-list">
+        <li><strong>結構：</strong>A浪（3波小修正） → B浪（3波回到接近A浪起點） → C浪（5波，跌至約等於A浪低點或略低）</li>
+        <li><strong>擴張平台：</strong>B浪超越A浪起點、C浪超越A浪低點，震盪幅度擴大</li>
+        <li><strong>奔跑平台：</strong>B浪超越A浪起點，但C浪沒有突破A浪低點（多頭強勢訊號）</li>
+        <li>平台形常出現在第2浪或第4浪，代表主趨勢方向力量強</li>
+      </ul>
+      <div class="rule-box">
+        <strong>操作重點：</strong>平台形整理結束後，主趨勢往往加速。奔跑平台出現時，多頭可以積極加碼。
+      </div>
+      <button class="btn-done" onclick="markDone(this, event)">✓ 已完成</button>
+    </div>
+  </div>
+
+  <div class="card" style="--card-accent:#1A7A4C" onclick="toggleCard(this)">
+    <div class="card-check">✓</div>
+    <div class="card-icon">△</div>
+    <div class="card-title">修正浪：三角形 (3-3-3-3-3)</div>
+    <div class="card-desc">五個子波（A-B-C-D-E），各3波，形狀收斂或擴張，常出現在第4浪或B浪。</div>
+    <div class="card-time">25 分鐘</div>
+    <div class="card-expanded">
+      <ul class="point-list">
+        <li><strong>收斂三角：</strong>高低點逐漸收窄，最後E浪破下趨勢線，然後主趨勢爆發（噴出浪）</li>
+        <li><strong>擴張三角：</strong>高低點逐漸擴大（喇叭形），走法混亂，是最難數的浪型</li>
+        <li><strong>時間特徵：</strong>三角形整理時間較長，但完成後走勢快速且明確</li>
+        <li>三角形的E浪結束後，通常有一個「噴出浪（Thrust）」，幅度約等於三角形最寬處</li>
+      </ul>
+      <div class="tw-example">
+        <div class="tw-label">🇹🇼 台股案例</div>
+        <p>台股加權指數在多頭中途常出現上升三角整理（對應第4浪），盤整數週後向上噴出，是技術面常說的「旗型整理後噴出」。</p>
+      </div>
+      <button class="btn-done" onclick="markDone(this, event)">✓ 已完成</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- ========== CHAPTER 4 ========== -->
+<div class="chapter-header">
+  <span class="chapter-num">CH 04</span>
+  <span class="chapter-title">費波那契：波浪理論的量尺</span>
+  <span class="chapter-time">⏱ 60 分鐘</span>
+</div>
+<div class="card-grid">
+
+  <div class="card" style="--card-accent:#185FA5" onclick="toggleCard(this)">
+    <div class="card-check">✓</div>
+    <div class="card-icon">🔢</div>
+    <div class="card-title">關鍵比例：38.2% / 61.8% / 161.8%</div>
+    <div class="card-desc">費波那契數列延伸出的黃金比例，是預測浪的目標價和回測深度的核心工具。</div>
+    <div class="card-time">20 分鐘</div>
+    <div class="card-expanded">
+      <ul class="point-list">
+        <li><strong>回測支撐（修正浪）：</strong>38.2%（淺修正）、50%（標準）、61.8%（深修正，最常被市場尊重）</li>
+        <li><strong>延伸目標（推進浪）：</strong>100%（等幅）、127.2%、161.8%（最常見的第3浪目標）、261.8%</li>
+        <li><strong>台股常用：</strong>第2浪通常回測第1浪的38.2%–61.8%；第4浪回測第3浪的38.2%</li>
+        <li>多個費波比例重疊的位置，稱為「費波那契匯聚（Confluence）」，支撐/阻力特別強</li>
+      </ul>
+      <div class="rule-box">
+        <strong>記憶口訣：</strong>第2浪回 61.8%，第4浪回 38.2%，第3浪目標 161.8%，第5浪目標等幅第1浪。
+      </div>
+      <button class="btn-done" onclick="markDone(this, event)">✓ 已完成</button>
+    </div>
+  </div>
+
+  <div class="card" style="--card-accent:#185FA5" onclick="toggleCard(this)">
+    <div class="card-check">✓</div>
+    <div class="card-icon">🎯</div>
+    <div class="card-title">目標價計算實戰</div>
+    <div class="card-desc">用費波那契計算波浪的進場點、停損點、目標價，形成完整交易計畫。</div>
+    <div class="card-time">25 分鐘</div>
+    <div class="card-expanded">
+      <ul class="point-list">
+        <li><strong>計算第3浪目標：</strong>第1浪低點 + (第1浪幅度 × 1.618) = 第3浪目標</li>
+        <li><strong>計算第2浪支撐：</strong>第1浪高點 - (第1浪幅度 × 0.618) = 第2浪支撐</li>
+        <li><strong>停損設定：</strong>以鐵律一為基礎，第2浪進場，停損在第1浪起點下方1–2%</li>
+        <li><strong>R:R比例：</strong>進場到目標價 / 進場到停損點，應至少要大於2，理想是3以上</li>
+      </ul>
+      <div class="tw-example">
+        <div class="tw-label">🇹🇼 計算範例</div>
+        <p>假設台積電第1浪：從700漲到820（幅度120元）。第2浪理想支撐：820 - 120×0.618 ≈ 746元。第3浪目標：820 + 120×1.618 ≈ 1014元。</p>
+      </div>
+      <button class="btn-done" onclick="markDone(this, event)">✓ 已完成</button>
+    </div>
+  </div>
+
+  <div class="card" style="--card-accent:#185FA5" onclick="toggleCard(this)">
+    <div class="card-check">✓</div>
+    <div class="card-icon">🔗</div>
+    <div class="card-title">時間費波那契</div>
+    <div class="card-desc">除了幅度，費波那契也可以預測修正的持續時間，幫助判斷整理何時結束。</div>
+    <div class="card-time">15 分鐘</div>
+    <div class="card-expanded">
+      <ul class="point-list">
+        <li><strong>概念：</strong>修正波持續的時間，常與推進波成費波那契比例</li>
+        <li>推進浪用了X週，修正浪約持續 X×0.382、X×0.618、X×1.0 週</li>
+        <li><strong>台股操作：</strong>台股週線常見季修正（13週 ≈ 黃金比例）</li>
+        <li>時間費波與幅度費波同時到達，是最強的反轉確認訊號</li>
+      </ul>
+      <div class="rule-box">
+        <strong>重要提示：</strong>時間費波那契僅作為輔助參考，不可單獨使用。需搭配浪型計數確認。
+      </div>
+      <button class="btn-done" onclick="markDone(this, event)">✓ 已完成</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- ========== CHAPTER 5 ========== -->
+<div class="chapter-header">
+  <span class="chapter-num">CH 05</span>
+  <span class="chapter-title">台股實戰應用 SOP</span>
+  <span class="chapter-time">⏱ 90 分鐘</span>
+</div>
+<div class="card-grid">
+
+  <div class="card" style="--card-accent:#7F77DD" onclick="toggleCard(this)">
+    <div class="card-check">✓</div>
+    <div class="card-icon">🗺️</div>
+    <div class="card-title">看盤 SOP：大到小，三步驟</div>
+    <div class="card-desc">波浪分析的標準流程，每次看股票前都要做一遍，養成習慣。</div>
+    <div class="card-time">20 分鐘</div>
+    <div class="card-expanded">
+      <ul class="point-list">
+        <li><strong>Step 1 — 月線/週線定位：</strong>現在是大多頭還是大空頭？大浪在第幾浪？（確認主方向）</li>
+        <li><strong>Step 2 — 週線/日線數浪：</strong>在大方向內，目前小浪型結構為何？處於推進段還是修正段？</li>
+        <li><strong>Step 3 — 日線/4H線找進場：</strong>確認買點：修正接近費波支撐、浪型計數完整、有K線反轉訊號</li>
+      </ul>
+      <div class="tw-example">
+        <div class="tw-label">🇹🇼 台股看盤順序</div>
+        <p>先看加權指數週線確認大方向 → 再看目標個股週線確認位階 → 最後用日線或60分K確認進場訊號。</p>
+      </div>
+      <button class="btn-done" onclick="markDone(this, event)">✓ 已完成</button>
+    </div>
+  </div>
+
+  <div class="card" style="--card-accent:#7F77DD" onclick="toggleCard(this)">
+    <div class="card-check">✓</div>
+    <div class="card-icon">💡</div>
+    <div class="card-title">最高勝率的買點：第2浪結束</div>
+    <div class="card-desc">等待第1浪確立、第2浪回測支撐、然後在第3浪啟動前進場，是波浪理論最經典的策略。</div>
+    <div class="card-time">25 分鐘</div>
+    <div class="card-expanded">
+      <ul class="point-list">
+        <li><strong>條件一：</strong>先確認底部已出現，有完整5波下跌結束（前一個大C浪完結）</li>
+        <li><strong>條件二：</strong>第1浪反彈幅度大於前跌幅的23.6%，最好超過38.2%</li>
+        <li><strong>條件三：</strong>第2浪回測至第1浪幅度的38.2%–61.8%費波支撐</li>
+        <li><strong>進場觸發：</strong>日線出現多根陽線，或突破第2浪高點</li>
+        <li><strong>停損：</strong>嚴格設在第1浪起點（底部）下方</li>
+      </ul>
+      <div class="rule-box">
+        <strong>心態提醒：</strong>等待是最難的部分。寧願「等到」再進，也不要「猜底」進場。波浪幫你篩選，但紀律要靠自己。
+      </div>
+      <button class="btn-done" onclick="markDone(this, event)">✓ 已完成</button>
+    </div>
+  </div>
+
+  <div class="card" style="--card-accent:#7F77DD" onclick="toggleCard(this)">
+    <div class="card-check">✓</div>
+    <div class="card-icon">⚠️</div>
+    <div class="card-title">常見陷阱與錯誤</div>
+    <div class="card-desc">新手使用波浪理論最常犯的5個錯誤，先學會避開，比學會數浪更重要。</div>
+    <div class="card-time">20 分鐘</div>
+    <div class="card-expanded">
+      <ul class="point-list">
+        <li><strong>錯誤1：強迫計數</strong>——看到每個漲跌都想硬套5波，不符合就扭曲解釋</li>
+        <li><strong>錯誤2：忽略多種計數可能</strong>——波浪分析永遠有「主要計數」和「備選計數」，只堅持一種很危險</li>
+        <li><strong>錯誤3：忽略量能</strong>——推進浪應量增，修正浪應量縮，量能背離是浪型計數出錯的早期信號</li>
+        <li><strong>錯誤4：孤立使用</strong>——不搭配均線、RSI、MACD等其他指標確認，單靠波浪交易</li>
+        <li><strong>錯誤5：不設停損</strong>——以為自己數對了，不守停損紀律</li>
+      </ul>
+      <div class="warn-box">
+        ⚠️ 波浪理論是「主觀性」工具。同一張圖，專家之間的計數可能不同。使用它來「建立假設」，用紀律和停損來「保護你的資本」。
+      </div>
+      <button class="btn-done" onclick="markDone(this, event)">✓ 已完成</button>
+    </div>
+  </div>
+
+  <div class="card" style="--card-accent:#7F77DD" onclick="toggleCard(this)">
+    <div class="card-check">✓</div>
+    <div class="card-icon">🧰</div>
+    <div class="card-title">推薦搭配工具</div>
+    <div class="card-desc">波浪理論搭配這些工具，讓計數確認更有依據，減少主觀誤判。</div>
+    <div class="card-time">25 分鐘</div>
+    <div class="card-expanded">
+      <ul class="point-list">
+        <li><strong>MACD：</strong>柱狀圖背離是浪型轉折的確認信號——第5浪高點對應MACD頂背離，賣出訊號</li>
+        <li><strong>RSI：</strong>RSI 30以下可能為C浪底部；70以上進入第5浪末段要小心</li>
+        <li><strong>成交量：</strong>是最直接的浪型確認工具，推進浪放量、修正浪縮量</li>
+        <li><strong>均線（MA20/60）：</strong>第2浪修正常在MA60附近找支撐；多頭排列確認主趨勢方向</li>
+        <li><strong>TradingView：</strong>台股支援，內建費波那契工具，可手動標注浪型</li>
+      </ul>
+      <div class="tw-example">
+        <div class="tw-label">🇹🇼 最佳組合</div>
+        <p>週線波浪計數 + 日線MACD + 費波那契回測 + 成交量確認。四項條件同時符合，進場信心大幅提升。</p>
+      </div>
+      <button class="btn-done" onclick="markDone(this, event)">✓ 已完成</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- SUMMARY -->
+<div class="summary-card">
+  <h3>📊 課程總複習：波浪理論一頁精華</h3>
+  <div class="summary-grid">
+    <div class="summary-item">
+      <div class="s-num">5+3</div>
+      <div class="s-lbl">推進浪＋修正浪基礎結構</div>
+    </div>
+    <div class="summary-item">
+      <div class="s-num">3</div>
+      <div class="s-lbl">不可違背的鐵律</div>
+    </div>
+    <div class="summary-item">
+      <div class="s-num">61.8%</div>
+      <div class="s-lbl">第2浪最深回測費波比例</div>
+    </div>
+    <div class="summary-item">
+      <div class="s-num">161.8%</div>
+      <div class="s-lbl">第3浪目標費波延伸</div>
+    </div>
+  </div>
+</div>
+
+<div class="cta-row">
+  <div class="cta-btn" onclick="alert('建議：找台積電(2330)或台灣50(0050)過去3年週線，嘗試手動標注波浪！')">
+    🎯 練習題：標注台積電週線
+    <small>用 TradingView 手動畫出近3年浪型</small>
+  </div>
+  <div class="cta-btn" onclick="alert('進階建議：閱讀《Elliott Wave Principle》（Frost & Prechter）中文版，或學習 Robert Miner 的動態交易法。')">
+    📚 進階學習建議
+    <small>完成基礎後的下一步</small>
+  </div>
+</div>
+
+</main>
+
+<script>
+  const TOTAL = 20;
+  let doneSet = new Set();
+
+  function toggleCard(card) {
+    const isOpen = card.classList.contains('open');
+    document.querySelectorAll('.card.open').forEach(c => { if(c !== card) c.classList.remove('open'); });
+    card.classList.toggle('open', !isOpen);
+  }
+
+  function markDone(btn, e) {
+    e.stopPropagation();
+    const card = btn.closest('.card');
+    const wasId = card.dataset.id || (card.dataset.id = Math.random().toString(36).slice(2));
+    if (!card.classList.contains('done')) {
+      card.classList.add('done');
+      doneSet.add(wasId);
+      btn.textContent = '✓ 完成';
+    } else {
+      card.classList.remove('done');
+      doneSet.delete(wasId);
+      btn.textContent = '✓ 已完成';
+    }
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const done = document.querySelectorAll('.card.done').length;
+    const total = document.querySelectorAll('.card').length;
+    const pct = Math.round((done / total) * 100);
+    document.getElementById('progressBar').style.width = pct + '%';
+    document.getElementById('progressPct').textContent = pct + '%';
+  }
+</script>
+</body>
+</html>
